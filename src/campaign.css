@@ -212,3 +212,9 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 .hero-offer-next{right:-18px}
 @media(max-width:700px){body{background-attachment:scroll}.partner-badge{gap:4px;padding:4px}.partner-badge img{width:34px}.partner-badge span{font-size:7px}.hero-offer-prev{left:5px}.hero-offer-next{right:5px}.hero-offer-arrow{width:34px;height:34px;background:#17120fee}}
 @media(max-width:380px){.partner-badge img{display:none}.partner-badge span{font-size:6px}}
+
+/* Banner de entrada antes do carrossel de ofertas da homepage. */
+.opening-banner{width:min(1440px,100% - 48px);margin:0 auto;overflow:hidden;background:#fff}
+.opening-banner a,.opening-banner img{display:block;width:100%}
+.opening-banner img{height:auto;object-fit:contain}
+@media(max-width:700px){.opening-banner{width:100%}.opening-banner img{width:100%;height:auto}}
