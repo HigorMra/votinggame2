@@ -218,3 +218,23 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 .opening-banner a,.opening-banner img{display:block;width:100%}
 .opening-banner img{height:auto;object-fit:contain}
 @media(max-width:700px){.opening-banner{width:100%}.opening-banner img{width:100%;height:auto}}
+
+/* Banner superior rotativo e nova área de Games. */
+.opening-banner-carousel{position:relative}
+.opening-banner-carousel>a{display:block}
+.opening-banner-carousel>a img{display:block;width:100%;height:auto}
+.opening-banner-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffffffb0;border-radius:50%;background:#17120fd9;color:white;box-shadow:0 4px 16px #0007;transition:background .18s,transform .18s}
+.opening-banner-arrow:hover{background:#a31723;transform:translateY(-50%) scale(1.06)}
+.opening-banner-prev{left:16px}
+.opening-banner-next{right:16px}
+.opening-banner-dots{position:absolute;left:50%;bottom:11px;z-index:5;display:flex;gap:7px;transform:translateX(-50%)}
+.opening-banner-dots button{width:9px;height:9px;padding:0;border:1px solid #fff;border-radius:50%;background:#24201c99}
+.opening-banner-dots button.selected{background:#fff}
+.partner-badge{gap:7px;padding:5px 9px}
+.partner-badge img{width:58px}
+.partner-badge span{font-size:9px}
+.games-section{margin-top:34px;padding:27px 24px 22px;border:1px solid #35324e;border-radius:7px;background:linear-gradient(135deg,#17172a,#101017 70%);box-shadow:0 12px 45px #0007}
+.games-section .section-title>div>span{color:#c6a4ff}
+.games-section .section-title h2{color:#fff}
+@media(max-width:700px){.opening-banner-arrow{width:36px;height:36px}.opening-banner-prev{left:8px}.opening-banner-next{right:8px}.opening-banner-dots{bottom:7px}.games-section{width:100%;margin-top:22px;padding:20px 14px;border-radius:0;border-right:0;border-left:0}.partner-badge{gap:4px;padding:4px}.partner-badge img{width:40px}.partner-badge span{font-size:7px}}
+@media(max-width:380px){.partner-badge img{display:block;width:24px}.partner-badge span{font-size:6px}}

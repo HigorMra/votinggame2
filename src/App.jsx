@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, CircleHelp, Cookie, Copy, CreditCard, Gift, Heart, Home, Instagram, LockKeyhole, Mail, Menu, Minus, Plus, Search, ShieldCheck, ShoppingBag, ShoppingCart, Snowflake, Sparkles, Star, Ticket, Truck, UserRound, X, Zap } from 'lucide-react'
 import { products } from './products.js'
 
-const navItems = [['/', 'Início'], ['/black-friday', 'Black Friday'], ['/natal', 'Natal'], ['/eletrodomesticos', 'Eletrodomésticos'], ['/cupons', 'Ofertas']]
+const navItems = [['/', 'Início'], ['/black-friday', 'Black Friday'], ['/natal', 'Natal'], ['/games', 'Games'], ['/eletrodomesticos', 'Eletrodomésticos'], ['/cupons', 'Ofertas']]
 const categories = [
   { name: 'Presentes', icon: '🎁', tag: 'presentes' },
   { name: 'Iluminação Natalina', icon: '✦', tag: 'iluminacao' },
@@ -64,6 +64,33 @@ function HeroOfferCarousel() {
   </div>
 }
 
+function OpeningBannerCarousel() {
+  const slides=[
+    {image:'/products/banner-inicial.jpg',alt:'Tudo para sua casa: até 50% OFF e envios rápidos.',to:'/cupons'},
+    {image:'/products/banner-games-final-ano.jpg',alt:'Promoções de final de ano para começar o ano imerso nos games.',to:'/games'},
+  ]
+  const [active,setActive]=useState(0)
+  const move=(direction)=>setActive(index=>(index+direction+slides.length)%slides.length)
+  useEffect(()=>{const timer=window.setInterval(()=>move(1),7000);return()=>clearInterval(timer)},[])
+  const slide=slides[active]
+  return <section className="opening-banner opening-banner-carousel" aria-label="Banners de ofertas">
+    <Link to={slide.to} aria-label={slide.to==='/games'?'Ver bloco Games':'Ver ofertas para sua casa'}>
+      <img src={slide.image} alt={slide.alt}/>
+    </Link>
+    <button className="opening-banner-arrow opening-banner-prev" type="button" onClick={()=>move(-1)} aria-label="Banner anterior"><ArrowLeft size={20}/></button>
+    <button className="opening-banner-arrow opening-banner-next" type="button" onClick={()=>move(1)} aria-label="Próximo banner"><ArrowRight size={20}/></button>
+    <div className="opening-banner-dots" aria-label="Selecionar banner">{slides.map((item,index)=><button key={item.image} type="button" className={index===active?'selected':''} onClick={()=>setActive(index)} aria-label={'Mostrar banner '+(index+1)}/>)}</div>
+  </section>
+}
+
+function GamesSection(props) {
+  const items=products.filter(product=>product.tags.includes('games'))
+  return <section className="games-section page-container" aria-labelledby="games-title">
+    <SectionTitle eyebrow="GAMES" title="Jogos e acessórios" action="VER TODOS" to="/games"/>
+    <ProductGrid list={items} {...props}/>
+  </section>
+}
+
 function Hero() { const [active,setActive]=useState(0); useEffect(()=>{const timer=setInterval(()=>setActive(i=>(i+1)%heroMessages.length),5000);return()=>clearInterval(timer)},[]); const message=heroMessages[active]; return <section className="hero-campaign"><div className="hero-glow"/><div className="hero-content"><div className="hero-copy"><span className="hero-eyebrow" aria-live="polite"><Sparkles size={15}/> {message.eyebrow}</span><h1>BLACK FRIDAY<br/><em>DE NATAL</em></h1><p>{message.line1}<br/>{message.line2}</p><Countdown/><div className="hero-actions"><Link to="/cupons" className="button button-red">VER ANÚNCIOS <ArrowRight size={17}/></Link><Link to="/natal" className="button button-outline">VER PRODUTOS <Gift size={17}/></Link></div><div className="hero-pagination" aria-label={`Mensagem ${active+1} de ${heroMessages.length}`}>{heroMessages.map((item,index)=><button key={item.eyebrow} className={index===active?'selected':''} onClick={()=>setActive(index)} aria-label={`Mostrar mensagem ${index+1}`}/>)}</div><span className="hero-demo-note">OFERTAS ROTATIVAS · CLIQUE PARA VER O PRODUTO</span></div><HeroOfferCarousel/></div><div className="hero-photo-credit">Campanha de Natal</div><div className="hero-stamp"><span>NATAL</span><b>2026</b><i>• ANÚNCIOS •</i></div><Snowfall/></section> }
 
 function SectionTitle({ eyebrow, title, action, to='/cupons' }) { return <div className="section-title"><div><span>{eyebrow}</span><h2>{title}</h2></div>{action && <Link to={to} className="section-action">{action}<ArrowRight size={16}/></Link>}</div> }
@@ -92,9 +119,18 @@ function Newsletter({ notify }) { const [email,setEmail]=useState(''); return <s
 
 function Snowfall() { return <div className="snowfall" aria-hidden="true">{Array.from({length:12},(_,i)=><Snowflake key={i} style={{left:`${(i*17)%100}%`,animationDelay:`-${i*1.8}s`,animationDuration:`${12+(i%5)*3}s`,opacity:.16+(i%3)*.08}}/>)}</div> }
 
-function HomePage({ onCategory, ...props }) { return <><section className="opening-banner" aria-label="Campanha Tudo para sua casa"><Link to="/cupons" aria-label="Ver ofertas para sua casa"><img src="/products/banner-inicial.jpg" alt="Tudo para sua casa: até 50% OFF e envios rápidos."/></Link></section><Hero/><CategoryRail onCategory={onCategory}/><FlashDeals {...props}/><AppliancesSection {...props}/><GiftGuide/><Benefits/><Newsletter notify={props.notify}/></> }
+function HomePage({ onCategory, ...props }) { return <><OpeningBannerCarousel/><Hero/><CategoryRail onCategory={onCategory}/><FlashDeals {...props}/><GamesSection {...props}/><AppliancesSection {...props}/><GiftGuide/><Benefits/><Newsletter notify={props.notify}/></> }
 
-function CatalogPage({ route, selectedCategory = 'Todas', ...props }) { const [category,setCategory]=useState(selectedCategory); useEffect(()=>setCategory(selectedCategory),[selectedCategory]); const appliances=route==='/eletrodomesticos'; const title=appliances?'Eletrodomésticos':route==='/natal'?'Presentes de Natal':route==='/black-friday'?'Black Friday 2026':'Anúncios e produtos'; const filtered=products.filter(p=>(appliances?p.category==='Eletrodomésticos':route==='/natal'?p.tags.includes('natal'):route==='/black-friday'?p.oldPrice!=null:true)&&(appliances||category==='Todas'||p.category===category)); return <main className="catalog-page page-container"><div className="catalog-hero"><span>CATÁLOGO EDITÁVEL · NATAL 2026</span><h1>{title}</h1><p>{appliances?'Conheça nossa seleção de eletrodomésticos para casa e para presentear.':'Veja detalhes, composição e especificações de cada anúncio.'}</p></div><div className="filter-bar"><span>{filtered.length} anúncios</span>{!appliances&&<label><span>Categoria</span><select value={category} onChange={e=>setCategory(e.target.value)}><option>Todas</option>{categories.map(c=><option key={c.name}>{c.name}</option>)}</select><ChevronDown size={15}/></label>}</div>{filtered.length ? <ProductGrid list={filtered} {...props}/> : <div className="appliances-empty catalog-empty"><strong>{appliances?'Novidades em breve':'Nenhum produto nesta categoria'}</strong><p>{appliances?'Os anúncios de eletrodomésticos serão exibidos assim que forem adicionados ao catálogo.':'Experimente outra categoria ou volte mais tarde.'}</p></div>}<p className="catalog-disclaimer">Os valores e links de compra precisam estar preenchidos e conferidos no catálogo antes da venda.</p></main> }
+function CatalogPage({ route, selectedCategory = 'Todas', ...props }) {
+  const [category,setCategory]=useState(selectedCategory)
+  useEffect(()=>setCategory(selectedCategory),[selectedCategory])
+  const appliances=route==='/eletrodomesticos'
+  const games=route==='/games'
+  const title=games?'Games':appliances?'Eletrodomésticos':route==='/natal'?'Presentes de Natal':route==='/black-friday'?'Black Friday 2026':'Anúncios e produtos'
+  const filtered=products.filter(p=>(games?p.tags.includes('games'):appliances?p.category==='Eletrodomésticos':route==='/natal'?p.tags.includes('natal'):route==='/black-friday'?p.oldPrice!=null:true)&&(appliances||games||category==='Todas'||p.category===category))
+  const intro=games?'Jogos e acessórios para PlayStation e Nintendo.':appliances?'Conheça nossa seleção de eletrodomésticos para casa e para presentear.':'Veja detalhes, composição e especificações de cada anúncio.'
+  return <main className="catalog-page page-container"><div className="catalog-hero"><span>CATÁLOGO EDITÁVEL · NATAL 2026</span><h1>{title}</h1><p>{intro}</p></div><div className="filter-bar"><span>{filtered.length} anúncios</span>{!appliances&&!games&&<label><span>Categoria</span><select value={category} onChange={e=>setCategory(e.target.value)}><option>Todas</option>{categories.map(c=><option key={c.name}>{c.name}</option>)}</select><ChevronDown size={15}/></label>}</div>{filtered.length ? <ProductGrid list={filtered} {...props}/> : <div className="appliances-empty catalog-empty"><strong>{appliances?'Novidades em breve':'Nenhum produto nesta categoria'}</strong><p>{appliances?'Os anúncios de eletrodomésticos serão exibidos assim que forem adicionados ao catálogo.':'Experimente outra categoria ou volte mais tarde.'}</p></div>}<p className="catalog-disclaimer">Os valores e links de compra precisam estar preenchidos e conferidos no catálogo.</p></main>
+}
 
 function SearchPage({ query, ...props }) { const found=products.filter(p=>`${p.name} ${p.category} ${p.detail} ${p.description}`.toLowerCase().includes(query.toLowerCase())); return <main className="catalog-page page-container"><div className="catalog-hero"><span>BUSCA</span><h1>Resultados para “{query}”</h1></div><ProductGrid list={found} {...props}/>{!found.length&&<p>Nenhum produto encontrado.</p>}</main> }
 
@@ -154,7 +190,7 @@ export default function App() {
   const chooseCategory=name=>{setSelectedCategory(name);navigate(name==='Eletrodomésticos'?'/eletrodomesticos':'/cupons')}
   const productSlug=route.startsWith('/produto/')?route.slice('/produto/'.length):''
   const selectedProduct=products.find(product=>product.slug===productSlug)
-  const page=route==='/'?<HomePage {...productProps} onCategory={chooseCategory}/>:['/black-friday','/natal','/cupons','/eletrodomesticos'].includes(route)?<><CatalogPage route={route} selectedCategory={selectedCategory} {...productProps}/><Benefits/></>:route.startsWith('/produto/')?<ProductPage key={productSlug} product={selectedProduct} addToCart={addToCart}/>:route==='/buscar'?<SearchPage query={search} {...productProps}/>:route==='/favoritos'?<FavoritesPage favorites={favorites} {...productProps}/>:route==='/carrinho'?<CartPage cart={cart} setCart={setCart}/>:route==='/faq'?<FAQPage/>:legalContent[route]?<LegalPage route={route}/>:<main className="catalog-page page-container"><h1>Página não encontrada</h1><Link to="/" className="button button-red">VOLTAR À LOJA</Link></main>
-  useEffect(()=>{const labels={'/':'Black Friday de Natal 2026','/black-friday':'Black Friday 2026','/natal':'Presentes de Natal 2026','/cupons':'Anúncios','/eletrodomesticos':'Eletrodomésticos','/carrinho':'Carrinho','/favoritos':'Favoritos','/faq':'Atendimento','/privacidade':'Privacidade','/cookies':'Cookies','/diretrizes':'Diretrizes','/buscar':'Busca'};document.title=`${selectedProduct?.name||labels[route]||'Vitrine'} · Vitrine Natal`},[route,selectedProduct])
+  const page=route==='/'?<HomePage {...productProps} onCategory={chooseCategory}/>:['/black-friday','/natal','/cupons','/games','/eletrodomesticos'].includes(route)?<><CatalogPage route={route} selectedCategory={selectedCategory} {...productProps}/><Benefits/></>:route.startsWith('/produto/')?<ProductPage key={productSlug} product={selectedProduct} addToCart={addToCart}/>:route==='/buscar'?<SearchPage query={search} {...productProps}/>:route==='/favoritos'?<FavoritesPage favorites={favorites} {...productProps}/>:route==='/carrinho'?<CartPage cart={cart} setCart={setCart}/>:route==='/faq'?<FAQPage/>:legalContent[route]?<LegalPage route={route}/>:<main className="catalog-page page-container"><h1>Página não encontrada</h1><Link to="/" className="button button-red">VOLTAR À LOJA</Link></main>
+  useEffect(()=>{const labels={'/':'Black Friday de Natal 2026','/black-friday':'Black Friday 2026','/natal':'Presentes de Natal 2026','/cupons':'Anúncios','/eletrodomesticos':'Eletrodomésticos','/games':'Games','/carrinho':'Carrinho','/favoritos':'Favoritos','/faq':'Atendimento','/privacidade':'Privacidade','/cookies':'Cookies','/diretrizes':'Diretrizes','/buscar':'Busca'};document.title=`${selectedProduct?.name||labels[route]||'Vitrine'} · Vitrine Natal`},[route,selectedProduct])
   return <><Header route={route} count={count} favoriteCount={favorites.length} onCookies={()=>setCookieOpen(true)} onAccount={()=>setToast('A conta de cliente será ativada quando a loja tiver autenticação segura.')} onFavorites={()=>navigate('/favoritos')} onSearch={value=>{setSearch(value);navigate(`/buscar?q=${encodeURIComponent(value)}`)}}/>{page}<Footer onCookies={()=>setCookieOpen(true)}/>{route==='/'&&<BottomOfferBar/>}{toast&&<div className="toast" role="status"><Check size={18}/>{toast}<Link to="/carrinho">VER CARRINHO</Link></div>}{cookieOpen&&<CookiePreferences close={()=>setCookieOpen(false)}/>}</>
 }
