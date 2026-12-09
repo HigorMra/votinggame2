@@ -599,4 +599,46 @@ export const products = [
     ],
     tags: ['amazon', 'echo-dot', 'alexa', 'caixa-de-som', 'smart-home', 'presentes'],
   },
-]
+
+  {
+    id: 'smartwatch-qcy-gt-s8',
+    slug: 'smartwatch-qcy-gt-s8-preto',
+    name: 'Smartwatch QCY GT S8 AMOLED 1,43 pol. Preto',
+    category: 'Presentes',
+    detail: 'Relógio esportivo com tela AMOLED, chamadas Bluetooth e mais de 100 modos de treino.',
+    description: 'O smartwatch QCY GT S8 combina tela AMOLED de 1,43 polegada, caixa ABS e pulseira esportiva de silicone. Conecte ao celular por Bluetooth para atender chamadas pelo microfone e alto-falante integrados. A bateria de 280 mAh oferece autonomia informada de até 10 dias, e o relógio inclui monitoramento de frequência cardíaca, sono, passos e calorias, além de mais de 100 modos esportivos. Compatível com Android e iOS.
+
+A resistência à água requer confirmação: a ficha enviada marca “não resistente”, mas também informa classificação IPX8 e profundidade de 1 m. Confira essa especificação com o fabricante antes de expor o produto à água.',
+    image: '/products/img.eletro50.png',
+    imageAlt: 'Smartwatch QCY GT S8 preto com pulseira de silicone',
+    images: [
+      { src: '/products/img.eletro50.png', alt: 'Smartwatch QCY GT S8 preto' },
+      { src: '/products/img.eletro51.png', alt: 'Mais de 100 modos esportivos do smartwatch QCY GT S8' },
+      { src: '/products/img.eletro52.png', alt: 'Relógios QCY GT S8 nas cores preta e branca e detalhes da tela AMOLED' },
+      { src: '/products/img.eletro53.png', alt: 'Recursos de saúde, frequência cardíaca, sono e SpO2 apresentados no relógio' },
+      { src: '/products/img.eletro54.png', alt: 'Tela AMOLED HD de 1,43 polegada do smartwatch QCY GT S8' },
+    ],
+    price: 215.42,
+    oldPrice: 349.99,
+    purchaseUrl: '',
+    specs: [
+      ['Marca', 'QCY'], ['Linha', 'Watch'], ['Modelo', 'GT S8'], ['Modelo alfanumérico', 'WA23S8A'],
+      ['Versão', 'Sport'], ['Cor da caixa', 'Preto'], ['Material da caixa', 'ABS'],
+      ['Material do bisel', 'Plástico'], ['Material da pulseira', 'Silicone'], ['Tipo de pulseira', 'Esportiva'],
+      ['Tela', 'AMOLED de 1,43 polegada'], ['Tamanho da caixa', '44 mm'],
+      ['Conectividade', 'Bluetooth'], ['Compatibilidade', 'Android e iOS'],
+      ['Chamadas', 'Microfone e alto-falante integrados'], ['Modos esportivos', 'Mais de 100'],
+      ['Funções', 'Frequência cardíaca, calorias, passos, sono, menstruação e calculadora'],
+      ['Bateria', '280 mAh; autonomia informada de até 10 dias'], ['Acessório incluído', 'Cabo para recarga'],
+      ['Resistência à água', 'Informações divergentes na ficha; confirmar antes de usar'],
+      ['Classificação informada', 'IPX8 e profundidade de 1 m, em conflito com a indicação “não resistente”'],
+      ['Homologação Anatel', '233832303372'],
+    ],
+    notes: [
+      'Preço promocional informado: R$ 215,42; preço anterior informado: R$ 349,99. Confirme o valor e a disponibilidade no anúncio de compra.',
+      'A informação sobre resistência à água está divergente na ficha fornecida; valide a classificação com o fabricante antes de mergulhar ou molhar o relógio.',
+      'O link real de compra não foi fornecido; o botão usa o carrinho demonstrativo do site.',
+    ],
+    tags: ['qcy', 'smartwatch', 'relogio', 'fitness', 'presentes'],
+  },
+];
