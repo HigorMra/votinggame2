@@ -252,9 +252,26 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 .product-card .product-picture img[src*='dualsense-branco'],
 .product-card .product-picture img[src*='jbl-flip-7'],
 .product-card[data-product-id="controle-nintendo-switch-2-pro"] .product-picture img,
-.product-card[data-product-id="jbl-flip-7"] .product-picture img {
+.product-card[data-product-id="jbl-flip-7"] .product-picture img,
+.product-card[data-product-id="kit-100-bolas-natal-kizumba"] .product-picture img,
+.product-card[data-product-id="smartwatch-qcy-gt-s8"] .product-picture img {
   mix-blend-mode: multiply;
 }
+
+/* A página do anúncio usa fundo claro; mantenha texto escuro e legível em todo o conteúdo. */
+.product-detail-page{width:100%;padding:24px 0 48px;background:linear-gradient(180deg,#f5d5ce 0%,#fffaf7 68%,#fff 100%);color:#171312}
+.product-detail-page>.back-link,.product-detail-page>.product-detail-layout{width:min(1340px,100% - 48px);margin-inline:auto}
+.product-detail-page .back-link,.product-detail-copy h1,.product-detail-copy .eyebrow,.product-detail-intro,.product-description h2,.product-description p,.product-facts h2,.product-facts>div,.product-facts ul,.detail-old-price,.detail-savings,.product-variants legend,.model-select{color:#171312}
+.product-detail-copy>.sale-price{color:#9b1722}
+.product-detail-page .product-description,.product-detail-page .product-facts{border-color:#d6b9b1}
+.product-detail-page .product-facts>div{border-color:#e5d5d0}
+.product-detail-page .product-facts>div b,.product-detail-page .product-facts>div span{color:#171312}
+.product-detail-page .product-variants fieldset{border-color:#cdb5ad}
+.product-detail-page .product-variants .variant-options button,.product-detail-page .model-select select{border-color:#9d8279;background:#fff;color:#171312}
+.product-detail-page .product-variants .variant-options button.selected{border-color:#a01823;background:#a01823;color:#fff}
+.product-detail-page .catalog-disclaimer{color:#423a37}
+.product-detail-page .gift-wrap-option{background:#211a17;color:#fff8ed}
+.product-detail-page .gift-wrap-option small{color:#f2d795}
 
 /* Mais leitura, navegação por departamentos e chamadas de oferta com bom contraste. */
 .ticker{height:40px}
@@ -325,4 +342,6 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 .category-section .category-bubble:hover>span{border-color:#d7ac57;box-shadow:0 0 25px #d7ac5740}
 .category-section .category-bubble b{color:#eee2d0}
 @media(max-width:700px){.category-section{width:100%;margin-top:12px;padding:24px 15px 18px;border-left:0;border-right:0;border-radius:0}.opening-banner-track{transition-duration:.58s}.opening-banner-arrow{width:42px;height:42px}}
+@media(max-width:700px){.product-detail-page{width:100%;padding:18px 0 40px}.product-detail-page>.back-link,.product-detail-page>.product-detail-layout{width:calc(100% - 32px)}.product-detail-copy h1{color:#171312}.product-detail-page .product-facts>div{align-items:flex-start}.product-detail-page .product-facts>div span{text-align:right}}
 @media(prefers-reduced-motion:reduce){.opening-banner-track{transition:none}}
+

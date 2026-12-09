@@ -604,7 +604,7 @@ export const products = [
     id: 'smartwatch-qcy-gt-s8',
     slug: 'smartwatch-qcy-gt-s8-preto',
     name: 'Smartwatch QCY GT S8 AMOLED 1,43 pol. Preto',
-    category: 'Presentes',
+    category: 'Acessórios e Tecnologia',
     detail: 'Relógio esportivo com tela AMOLED, chamadas Bluetooth e mais de 100 modos de treino.',
     description: 'Smartwatch QCY GT S8 com tela AMOLED de 1,43 polegada, chamadas Bluetooth e mais de 100 modos esportivos. A bateria de 280 mAh oferece autonomia informada de até 10 dias. Monitora frequência cardíaca, sono, passos e calorias; compatível com Android e iOS. A ficha recebida tem informações conflitantes sobre resistência à água: indica que não é resistente, mas também informa IPX8 e 1 m. Confirme com o fabricante antes de expor à água.',
     image: '/products/img.eletro50.png',
@@ -637,6 +637,7 @@ export const products = [
       'A informação sobre resistência à água está divergente na ficha fornecida; valide a classificação com o fabricante antes de mergulhar ou molhar o relógio.',
       'O link real de compra não foi fornecido; o botão usa o carrinho demonstrativo do site.',
     ],
-    tags: ['qcy', 'smartwatch', 'relogio', 'fitness', 'presentes'],
+    tags: ['qcy', 'smartwatch', 'relogio', 'fitness', 'acessorios-tecnologia', 'presentes'],
   },
 ];
+
