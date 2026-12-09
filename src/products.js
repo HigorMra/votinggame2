@@ -598,7 +598,7 @@ export const products = [
       'Não foi fornecido link real de compra; o botão adiciona o item ao carrinho demonstrativo.',
     ],
     tags: ['amazon', 'echo-dot', 'alexa', 'caixa-de-som', 'smart-home', 'presentes'],
-  },
+      },
 
   {
     id: 'smartwatch-qcy-gt-s8',
@@ -606,9 +606,7 @@ export const products = [
     name: 'Smartwatch QCY GT S8 AMOLED 1,43 pol. Preto',
     category: 'Presentes',
     detail: 'Relógio esportivo com tela AMOLED, chamadas Bluetooth e mais de 100 modos de treino.',
-    description: 'O smartwatch QCY GT S8 combina tela AMOLED de 1,43 polegada, caixa ABS e pulseira esportiva de silicone. Conecte ao celular por Bluetooth para atender chamadas pelo microfone e alto-falante integrados. A bateria de 280 mAh oferece autonomia informada de até 10 dias, e o relógio inclui monitoramento de frequência cardíaca, sono, passos e calorias, além de mais de 100 modos esportivos. Compatível com Android e iOS.
-
-A resistência à água requer confirmação: a ficha enviada marca “não resistente”, mas também informa classificação IPX8 e profundidade de 1 m. Confira essa especificação com o fabricante antes de expor o produto à água.',
+    description: 'Smartwatch QCY GT S8 com tela AMOLED de 1,43 polegada, chamadas Bluetooth e mais de 100 modos esportivos. A bateria de 280 mAh oferece autonomia informada de até 10 dias. Monitora frequência cardíaca, sono, passos e calorias; compatível com Android e iOS. A ficha recebida tem informações conflitantes sobre resistência à água: indica que não é resistente, mas também informa IPX8 e 1 m. Confirme com o fabricante antes de expor à água.',
     image: '/products/img.eletro50.png',
     imageAlt: 'Smartwatch QCY GT S8 preto com pulseira de silicone',
     images: [
