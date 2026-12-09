@@ -375,3 +375,8 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
  .hero-offer-image{min-height:210px}
  .hero-offer-content{padding:17px}
 }
+
+/* A galeria do anúncio segue o mesmo fundo branco das vitrines e do destaque. */
+.product-image-trigger{background:#fff}
+.product-image-trigger .product-detail-image{padding:16px;background:#fff;object-fit:contain}
+@media(max-width:700px){.product-image-trigger .product-detail-image{padding:9px}}
