@@ -101,3 +101,16 @@
 .gift-wrap-option span{display:grid;gap:4px}
 .gift-wrap-option b{font-size:13px}
 .gift-wrap-option small{color:var(--gold-light);font-size:11px}
+
+.product-reviews{max-width:1200px;margin:38px auto 70px;padding:25px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.reviews-heading .eyebrow{color:var(--gold)}
+.reviews-heading h2{margin:7px 0;font:30px var(--title);letter-spacing:.3px}
+.reviews-heading p{margin:0;color:var(--muted);font-size:13px}
+.rating-input{max-width:500px;margin-top:22px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 18px}
+.rating-stars{display:flex;gap:4px;color:var(--gold-light)}
+.rating-input label{color:var(--gold-light);font-size:13px;font-weight:700}
+.rating-input input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gold)}
+.rating-input small,.reviews-integrity{color:var(--muted);font-size:11px;line-height:1.6}
+.rating-input small{grid-column:1/-1}
+.reviews-integrity{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.product-reviews{margin:24px 12px 45px;padding:18px}.reviews-heading h2{font-size:25px}.rating-input{gap:10px}}
