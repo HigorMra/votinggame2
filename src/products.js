@@ -385,7 +385,7 @@ export const products = [
       'O produto anunciado é o controle branco modelo CFI-ZCT1W. Não foram informadas pilhas ou bateria removível inclusas.',
     ],
     tags: ['natal', 'games', 'playstation', 'ps5', 'dualsense', 'presentes'],
-  },,
+  },
   {
     id: 'controle-nintendo-switch-2-pro',
     slug: 'controle-nintendo-switch-2-pro-sem-fio-bluetooth',
