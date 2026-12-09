@@ -244,3 +244,9 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 .opening-banner-carousel>a{display:block;width:100%;max-width:none}
 .opening-banner-carousel>a img{display:block;width:100%;max-width:none;height:auto;object-fit:initial}
 .opening-banner-dots{display:none}
+
+/* Remove o branco das fotos promocionais selecionadas e integra ao fundo do card. */
+.product-card .product-picture img[src*='switch-2-pro'],
+.product-card .product-picture img[src*='jbl-flip-7'] {
+  mix-blend-mode: multiply;
+}
