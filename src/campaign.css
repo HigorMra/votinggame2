@@ -196,3 +196,19 @@ body{background:radial-gradient(ellipse at 50% -25%,#4a1d18 0,transparent 38%),#
  .footer-security small{font-size:9px}
  .footer-bottom{font-size:8px}
 }
+
+/* Kit bolas 100 peças, identidade MELI+ e controles do banner de ofertas. */
+body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 100%);background-attachment:fixed}
+:root{background:#fff}
+.category-section .section-title h2,.gift-guide .section-title h2{color:#421416}
+.category-section .section-title>div>span,.gift-guide .section-title>div>span{color:#8d1823}
+.category-section .section-action,.gift-guide .section-action{color:#78151e}
+.partner-badge{display:flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid #d7ac5770;border-radius:5px;background:#21180f;color:#ffe6a7;white-space:nowrap}
+.partner-badge img{display:block;width:46px;height:auto;border-radius:2px}
+.partner-badge span{font-size:8px;font-weight:900;letter-spacing:.35px}
+.hero-offer-arrow{position:absolute;z-index:4;top:calc(50% - 17px);width:38px;height:38px;display:grid;place-items:center;border:1px solid #f0d9a3;border-radius:50%;background:#17120fdc;color:#fff4dc;box-shadow:0 5px 16px #0007;transition:transform .18s,background .18s}
+.hero-offer-arrow:hover{transform:scale(1.08);background:#9e1622}
+.hero-offer-prev{left:-18px}
+.hero-offer-next{right:-18px}
+@media(max-width:700px){body{background-attachment:scroll}.partner-badge{gap:4px;padding:4px}.partner-badge img{width:34px}.partner-badge span{font-size:7px}.hero-offer-prev{left:5px}.hero-offer-next{right:5px}.hero-offer-arrow{width:34px;height:34px;background:#17120fee}}
+@media(max-width:380px){.partner-badge img{display:none}.partner-badge span{font-size:6px}}
