@@ -15,7 +15,7 @@ const FAVORITES_KEY = 'vitrine-natal-2026-favorites'
 const CONSENT_KEY = 'vitrine-cookie-preferences-v1'
 const safeRead = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } }
 const money = (value) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
-const featuredOffers = products.filter(product => ['arvore-natal-210', 'arvore-natal-luxo-300', 'cesta-natal-14-vida', 'kit-bolas-natal-luvinco', 'air-fryer-wap-barbecue-ab1030', 'cooktop-atlas-agile-up-4-bocas', 'aspirador-wap-gtw10', 'robo-aspirador-wap-w90', 'controle-sony-dualsense-branco-ps5', 'controle-nintendo-switch-2-pro', 'gta-vi-ps5-fisico', 'jbl-flip-7'].includes(product.id))
+const featuredOffers = products.filter(product => ['arvore-natal-210', 'arvore-natal-luxo-300', 'cesta-natal-14-vida', 'kit-bolas-natal-luvinco', 'air-fryer-wap-barbecue-ab1030', 'cooktop-atlas-agile-up-4-bocas', 'aspirador-wap-gtw10', 'robo-aspirador-wap-w90', 'controle-sony-dualsense-branco-ps5', 'controle-nintendo-switch-2-pro', 'gta-vi-ps5-fisico', 'jbl-flip-7', 'echo-dot-5-amazon-preto'].includes(product.id))
 
 function navigate(to) { window.history.pushState({}, '', to); window.dispatchEvent(new PopStateEvent('popstate')); window.scrollTo({ top: 0, behavior: 'smooth' }) }
 function Link({ to, children, className = '', onClick, ...props }) { return <a href={to} className={className} onClick={(event) => { onClick?.(event); if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); navigate(to) }} {...props}>{children}</a> }
