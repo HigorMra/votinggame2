@@ -238,3 +238,9 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 .games-section .section-title h2{color:#fff}
 @media(max-width:700px){.opening-banner-arrow{width:36px;height:36px}.opening-banner-prev{left:8px}.opening-banner-next{right:8px}.opening-banner-dots{bottom:7px}.games-section{width:100%;margin-top:22px;padding:20px 14px;border-radius:0;border-right:0;border-left:0}.partner-badge{gap:4px;padding:4px}.partner-badge img{width:40px}.partner-badge span{font-size:7px}}
 @media(max-width:380px){.partner-badge img{display:block;width:24px}.partner-badge span{font-size:6px}}
+
+/* Banner superior em largura total: as imagens fornecidas já incluem a arte completa. */
+.opening-banner,.opening-banner-carousel{width:100%;max-width:none;margin:0;border-radius:0;line-height:0;overflow:hidden}
+.opening-banner-carousel>a{display:block;width:100%;max-width:none}
+.opening-banner-carousel>a img{display:block;width:100%;max-width:none;height:auto;object-fit:initial}
+.opening-banner-dots{display:none}

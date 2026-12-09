@@ -66,7 +66,7 @@ function HeroOfferCarousel() {
 
 function OpeningBannerCarousel() {
   const slides=[
-    {image:'/products/banner-inicial.jpg',alt:'Tudo para sua casa: até 50% OFF e envios rápidos.',to:'/cupons'},
+    {image:'/products/banner-casa-ofertas-extendido.jpg',alt:'Tudo para sua casa: até 50% OFF e envios rápidos.',to:'/cupons'},
     {image:'/products/banner-games-final-ano.jpg',alt:'Promoções de final de ano para começar o ano imerso nos games.',to:'/games'},
   ]
   const [active,setActive]=useState(0)
