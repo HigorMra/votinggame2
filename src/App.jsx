@@ -72,14 +72,15 @@ function OpeningBannerCarousel() {
     {image:'/products/banner-games-final-ano.jpg',alt:'Promoções de final de ano para começar o ano imerso nos games.',to:'/games'},
   ]
   const [active,setActive]=useState(0)
-  const [slideDirection,setSlideDirection]=useState(1)
-  const move=(direction)=>{setSlideDirection(direction);setActive(index=>(index+direction+slides.length)%slides.length)}
+  const move=(direction)=>setActive(index=>(index+direction+slides.length)%slides.length)
   useEffect(()=>{const timer=window.setInterval(()=>move(1),7000);return()=>clearInterval(timer)},[])
   const slide=slides[active]
   return <section className="opening-banner opening-banner-carousel" aria-label="Banners de ofertas">
-    <Link key={active} className={`opening-banner-slide ${slideDirection > 0 ? 'from-right' : 'from-left'}`} to={slide.to} aria-label={slide.to==='/games'?'Ver bloco Games':'Ver ofertas para sua casa'}>
-      <img src={slide.image} alt={slide.alt}/>
-    </Link>
+    <div className="opening-banner-track" style={{transform:`translate3d(-${active*50}%,0,0)`}} aria-live="polite">
+      {slides.map((item,index)=><Link key={item.image} className="opening-banner-slide" to={item.to} aria-label={item.to==='/games'?'Ver bloco Games':'Ver ofertas para sua casa'} tabIndex={active===index?0:-1} aria-hidden={active!==index}>
+        <img src={item.image} alt={item.alt}/>
+      </Link>)}
+    </div>
     <button className="opening-banner-arrow opening-banner-prev" type="button" onClick={()=>move(-1)} aria-label="Banner anterior"><ArrowLeft size={20}/></button>
     <button className="opening-banner-arrow opening-banner-next" type="button" onClick={()=>move(1)} aria-label="Próximo banner"><ArrowRight size={20}/></button>
     <div className="opening-banner-dots" aria-label="Selecionar banner">{slides.map((item,index)=><button key={item.image} type="button" className={index===active?'selected':''} onClick={()=>setActive(index)} aria-label={'Mostrar banner '+(index+1)}/>)}</div>
