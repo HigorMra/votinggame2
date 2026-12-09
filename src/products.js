@@ -639,5 +639,150 @@ export const products = [
     ],
     tags: ['qcy', 'smartwatch', 'relogio', 'fitness', 'acessorios-tecnologia', 'presentes'],
   },
+
+{
+  "id": "playstation-5-slim-disk-1tb-astro-bot-gran-turismo-7",
+  "slug": "playstation-5-slim-disk-1tb-astro-bot-gran-turismo-7",
+  "name": "PlayStation 5 Slim Disk 1 TB com Astro Bot e Gran Turismo 7",
+  "category": "Games",
+  "detail": "Console PS5 Slim com leitor de discos, 1 TB, um controle e vouchers de ASTRO BOT e Gran Turismo 7.",
+  "description": "Pacote PlayStation 5 Slim Disk branco com armazenamento de 1 TB, um controle sem fio, cabos e vouchers para os jogos completos ASTRO BOT e Gran Turismo 7, conforme as informações fornecidas.\n\nO leitor reproduz discos Blu-ray 4K Ultra HD, Blu-ray e DVDs. A duração da bateria do controle depende do uso.",
+  "image": "/products/ps5-slim-astrobot-gt7-kit.png",
+  "imageAlt": "Pacote PlayStation 5 Slim branco com leitor de discos, controle e vouchers de Astro Bot e Gran Turismo 7",
+  "images": [
+    {
+      "src": "/products/ps5-slim-astrobot-gt7-kit.png",
+      "alt": "Pacote PS5 Slim Disk 1 TB com Astro Bot, Gran Turismo 7 e controle"
+    },
+    {
+      "src": "/products/ps5-slim-astrobot-gt7-caixa.png",
+      "alt": "Caixa do pacote PlayStation 5 com Astro Bot e Gran Turismo 7"
+    },
+    {
+      "src": "/products/ps5-slim-astrobot-gt7-console.png",
+      "alt": "Console PlayStation 5 Slim branco com leitor de discos"
+    },
+    {
+      "src": "/products/ps5-slim-astrobot-gt7-design.png",
+      "alt": "Imagem promocional sobre o design compacto do PlayStation 5 Slim"
+    }
+  ],
+  "price": 4459.85,
+  "oldPrice": 5699.99,
+  "purchaseUrl": "",
+  "specs": [
+    [
+      "Marca",
+      "Sony"
+    ],
+    [
+      "Linha",
+      "PlayStation 5"
+    ],
+    [
+      "Modelo",
+      "PlayStation 5"
+    ],
+    [
+      "Submodelo",
+      "Slim"
+    ],
+    [
+      "Edição indicada no texto",
+      "Edição Digital (diverge do título Disk e da descrição do leitor)"
+    ],
+    [
+      "Modelo alfanumérico",
+      "CFI-2014B"
+    ],
+    [
+      "Cor",
+      "Branco"
+    ],
+    [
+      "Capacidade",
+      "1 TB"
+    ],
+    [
+      "Controles incluídos",
+      "Sim · 1 controle"
+    ],
+    [
+      "Tela tátil",
+      "Não"
+    ],
+    [
+      "Peso",
+      "4,9 kg"
+    ],
+    [
+      "Altura × largura × profundidade",
+      "35,9 × 43,1 × 16,9 cm"
+    ],
+    [
+      "Eficiência energética",
+      "A"
+    ],
+    [
+      "Região de comercialização",
+      "Brasileira"
+    ],
+    [
+      "Fabricante",
+      "Sony"
+    ],
+    [
+      "Conectividade",
+      "Wi-Fi e HDMI"
+    ],
+    [
+      "Tipo de console",
+      "De mesa"
+    ],
+    [
+      "Ano de lançamento informado",
+      "2025"
+    ],
+    [
+      "Homologação Anatel",
+      "101652210911"
+    ],
+    [
+      "Acessórios informados",
+      "PS5 Slim Disk, controle, cabos e vouchers de Astro Bot e Gran Turismo 7"
+    ],
+    [
+      "Jogos incluídos",
+      "ASTRO BOT e Gran Turismo 7"
+    ],
+    [
+      "Tipo de alimentação",
+      "Corrente doméstica"
+    ],
+    [
+      "Leitor de discos",
+      "Blu-ray 4K Ultra HD, Blu-ray e DVD"
+    ],
+    [
+      "Inclui jogos",
+      "Sim"
+    ],
+    [
+      "É emulador",
+      "Não"
+    ]
+  ],
+  "notes": [
+    "A ficha recebida informa “Edição Digital”, enquanto o título diz “Disk” e a descrição menciona leitor de discos. Confirme a edição exata no anúncio do vendedor antes da compra.",
+    "O preço e a disponibilidade devem ser confirmados no anúncio de compra.",
+    "O link externo de compra não foi fornecido; o produto aparece no catálogo e no carrinho demonstrativo."
+  ],
+  "tags": [
+    "games",
+    "playstation",
+    "console",
+    "presentes"
+  ]
+}
 ];
 
