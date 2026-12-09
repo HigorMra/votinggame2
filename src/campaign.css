@@ -345,3 +345,8 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 @media(max-width:700px){.product-detail-page{width:100%;padding:18px 0 40px}.product-detail-page>.back-link,.product-detail-page>.product-detail-layout{width:calc(100% - 32px)}.product-detail-copy h1{color:#171312}.product-detail-page .product-facts>div{align-items:flex-start}.product-detail-page .product-facts>div span{text-align:right}}
 @media(prefers-reduced-motion:reduce){.opening-banner-track{transition:none}}
 
+
+/* Marca Vitrine: símbolo vetorial transparente fornecido pelo usuário. */
+.brand-glyph{width:44px;height:44px;display:grid;place-items:center;flex:none;border:0;background:transparent;border-radius:0;overflow:visible}
+.brand-glyph .brand-logo{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:700px){.brand-glyph{width:31px;height:31px}}
