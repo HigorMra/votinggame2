@@ -448,3 +448,9 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 .pix-result p{margin:0;color:#f2d795;font-size:12px}
 @media(max-width:800px){.checkout-layout{grid-template-columns:1fr}.checkout-summary{position:static;grid-row:1}.checkout-lines{max-height:34vh}}
 @media(max-width:600px){.checkout-page{padding-top:20px;padding-bottom:55px}.checkout-page>h1{font-size:40px}.checkout-intro{font-size:12px}.checkout-panel,.checkout-summary,.pix-result{padding:15px}.checkout-fields{grid-template-columns:1fr}.checkout-address label:nth-child(2){grid-column:auto}.checkout-panel h2{font-size:21px}.checkout-fields label{font-size:11px}.checkout-fields input{font-size:12px}.checkout-payment-option{padding:12px}.checkout-submit{font-size:10px}}
+
+/* Cards normais: fundo dourado suave, imagens nítidas sem mistura de cor. */
+.product-card .product-picture{background:linear-gradient(145deg,#ead7aa 0%,#c7a96d 55%,#9f7c49 100%)}
+.product-card .product-picture:after{display:none}
+.product-card .product-picture img{display:block;width:calc(100% - 16px);height:calc(100% - 16px);margin:8px;padding:0;background:#fff;object-fit:contain;mix-blend-mode:normal;filter:none;opacity:1}
+@media(max-width:700px){.product-card .product-picture img{width:calc(100% - 12px);height:calc(100% - 12px);margin:6px;padding:0}}
