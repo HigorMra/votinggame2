@@ -784,5 +784,120 @@ export const products = [
     "presentes"
   ]
 }
+
+,
+{
+  "id": "cascata-natal-laruno-20m-800-leds",
+  "slug": "cascata-natal-laruno-20m-800-leds",
+  "name": "Cascata de Natal LARUNO 20 m com 800 LEDs Branco Quente",
+  "category": "Iluminação Natalina",
+  "detail": "Cortina de luz fixa com 800 LEDs em 20 m, proteção IP44 e conectores extensíveis.",
+  "description": "Cascata de Natal LARUNO com 20 metros, 800 LEDs em luz branco quente e iluminação fixa. A estrutura possui conectores macho e fêmea para emendar unidades compatíveis.\n\nConforme os dados fornecidos, possui proteção IP44 e pode ser instalada em áreas externas cobertas, como varandas e sacadas. Alimentação por corrente doméstica. Selecione a voltagem compatível antes da compra.",
+  "image": "/products/cascata-laruno-20m-800-leds.jpg",
+  "imageAlt": "Cascata de Natal LARUNO de 20 m com LEDs branco quente instalada em uma fachada",
+  "images": [
+    {
+      "src": "/products/cascata-laruno-20m-800-leds.jpg",
+      "alt": "Cascata natalina de 20 m e 800 LEDs branco quente em uma fachada"
+    },
+    {
+      "src": "/products/cascata-laruno-20m-800-leds-detalhes.jpg",
+      "alt": "Cascata de Natal instalada em fachada e características do produto"
+    },
+    {
+      "src": "/products/cascata-laruno-20m-800-leds-conectores.jpg",
+      "alt": "Detalhe das medidas alternadas e dos conectores macho e fêmea"
+    },
+    {
+      "src": "/products/cascata-laruno-20m-800-leds-uso.jpg",
+      "alt": "Cascata de LEDs branco quente instalada em área externa"
+    }
+  ],
+  "price": 139.99,
+  "oldPrice": 399.99,
+  "purchaseUrl": "",
+  "variants": {
+    "voltageOptions": [
+      "110 V",
+      "220 V"
+    ]
+  },
+  "specs": [
+    [
+      "Fabricante",
+      "DTimp"
+    ],
+    [
+      "Marca",
+      "LARUNO"
+    ],
+    [
+      "Modelo",
+      "Cascata 800 LEDs"
+    ],
+    [
+      "Cor das luzes",
+      "Branco quente"
+    ],
+    [
+      "Comprimento",
+      "20 m"
+    ],
+    [
+      "Quantidade de luzes",
+      "800 LEDs"
+    ],
+    [
+      "Tipo de alimentação",
+      "Corrente doméstica"
+    ],
+    [
+      "Ambientes",
+      "Interior e exterior coberto"
+    ],
+    [
+      "Grau de proteção informado",
+      "IP44"
+    ],
+    [
+      "Tipo de apresentação",
+      "Cascata fixa"
+    ],
+    [
+      "Conectores",
+      "Macho e fêmea para extensão"
+    ],
+    [
+      "Controle remoto",
+      "Não"
+    ],
+    [
+      "Cor do cabo",
+      "Branco"
+    ],
+    [
+      "Caixa de controle",
+      "Não"
+    ],
+    [
+      "Quantidade de funções",
+      "1"
+    ],
+    [
+      "Voltagem",
+      "Selecione 110 V ou 220 V"
+    ]
+  ],
+  "notes": [
+    "Uma das imagens fornecidas informa 400 LEDs, enquanto o título e a descrição indicam 800 LEDs. Confirme a quantidade correspondente ao modelo anunciado antes da compra.",
+    "A especificação IP44 foi fornecida pelo vendedor; para uso externo, siga as instruções de instalação e mantenha as conexões protegidas.",
+    "O link externo do anúncio não foi fornecido. O checkout só poderá cobrar quando as credenciais do gateway estiverem configuradas."
+  ],
+  "tags": [
+    "natal",
+    "iluminacao",
+    "presentes"
+  ]
+}
 ];
 
