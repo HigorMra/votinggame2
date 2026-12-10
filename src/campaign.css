@@ -458,3 +458,5 @@ body{background:linear-gradient(180deg,#a31723 0%,#d9887f 25%,#f5ded8 58%,#fff 1
 /* Neutraliza regras antigas mais específicas que ainda tingiam alguns anúncios. */
 .product-card .product-picture>a img{width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;margin:8px!important;padding:0!important;background:#fff!important;object-fit:contain!important;mix-blend-mode:normal!important;filter:none!important;opacity:1!important}
 @media(max-width:700px){.product-card .product-picture>a img{width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;margin:6px!important}}
+
+.pix-special-price{display:block;margin:.35rem 0;color:#b51625;font-size:.82rem;font-weight:800;line-height:1.35}

@@ -52,7 +52,8 @@ function resolveItems(inputItems) {
     if (giftWrap && !eligibleGiftWrap(product)) throw new Error('A embalagem para presente não está disponível para este item.')
     const basePrice = variants.colorPrices?.[color] ?? product.price
     const unitCents = cents(basePrice) + (giftWrap ? 1500 : 0)
-    if (!Number.isSafeInteger(unitCents) || unitCents < 1) throw new Error('O preço de um item não é válido.')
+    const pixUnitCents = product.pixPrice == null ? null : cents(product.pixPrice) + (giftWrap ? 1500 : 0)
+    if (!Number.isSafeInteger(unitCents) || unitCents < 1 || (pixUnitCents != null && (!Number.isSafeInteger(pixUnitCents) || pixUnitCents < 1))) throw new Error('O preço de um item não é válido.')
     const variantLabel = [color, model, voltage].filter(Boolean).join(' · ')
     const title = clean(product.name + (variantLabel ? ' · ' + variantLabel : '') + (giftWrap ? ' · embalagem para presente' : ''), 240)
     return {
@@ -61,6 +62,7 @@ function resolveItems(inputItems) {
       description: clean(product.detail || product.name, 500),
       quantity,
       unitCents,
+      pixUnitCents,
       lineCents: unitCents * quantity,
       category: product.category,
     }
@@ -150,7 +152,9 @@ export const handler = async (event) => {
   let items
   try { items = resolveItems(body.items) } catch (error) { return json(400, { error: error.message }) }
   const subtotalCents = items.reduce((sum, item) => sum + item.lineCents, 0)
-  const discountCents = method === 'pix' ? Math.round(subtotalCents * 0.25) : 0
+  const specialPixSavingsCents = items.reduce((sum, item) => sum + (item.pixUnitCents == null ? 0 : Math.max(0, item.unitCents - item.pixUnitCents) * item.quantity), 0)
+  const regularPixSubtotalCents = items.reduce((sum, item) => sum + (item.pixUnitCents == null ? item.lineCents : 0), 0)
+  const discountCents = method === 'pix' ? specialPixSavingsCents + Math.round(regularPixSubtotalCents * 0.25) : 0
   const totalCents = subtotalCents - discountCents
   if (totalCents < 1) return json(400, { error: 'O total do pedido precisa ser maior que zero.' })
 
@@ -164,7 +168,7 @@ export const handler = async (event) => {
     title: item.title,
     description: item.description,
     quantity: item.quantity,
-    unit_price: item.unitCents / 100,
+    unit_price: (method === 'pix' && item.pixUnitCents != null ? item.pixUnitCents : item.unitCents) / 100,
     currency_id: 'BRL',
   }))
   const address = receiverAddress(customer)
